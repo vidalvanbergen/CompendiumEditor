@@ -2026,7 +2026,10 @@ End
 		  
 		  // Type
 		  if cCreatureType.Value.Trim <> "" then
-		    xCreature.AppendSimpleChild( "type", cCreatureType.Value.Lowercase )
+		    var subvalues as String = SmartTitleCase( cCreatureType.Value.Match( "\((.*?)\)", 1 ) )
+		    cCreatureType.Value = cCreatureType.Value.Lowercase.ReplaceAllRegEx( "\((.*?)\)", "("+subvalues+")" ).Trim
+		    
+		    xCreature.AppendSimpleChild( "type", cCreatureType.Value )'.Lowercase )
 		  else
 		    'xCreature.AppendSimpleChild( "type", Nil )
 		  end if
@@ -2318,6 +2321,9 @@ End
 		        cSize.Tag = xValue
 		        
 		      case "type"
+		        var subvalues as String = SmartTitleCase( xValue.Match( "\((.*?)\)", 1 ) )
+		        xValue = xValue.Lowercase.ReplaceAllRegEx( "\((.*?)\)", "("+subvalues+")" )
+		        
 		        cCreatureType.Value = xValue'.Lowercase
 		        
 		      case "alignment"
@@ -2627,61 +2633,61 @@ End
 		  me.UseLowercase = True
 		  
 		  
-		  me.BaseMenu.Append new MenuItem( "Aberration" )
-		  me.BaseMenu.Append new MenuItem( "Beast" )
-		  me.BaseMenu.Append new MenuItem( "Celestial" )
-		  me.BaseMenu.Append new MenuItem( "Construct" )
-		  me.BaseMenu.Append new MenuItem( "Dragon" )
-		  me.BaseMenu.Append new MenuItem( "Elemental" )
-		  me.BaseMenu.Append new MenuItem( "Fey" )
-		  me.BaseMenu.Append new MenuItem( "Fiend" )
-		  me.BaseMenu.Append new MenuItem( "Giant" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid" )
-		  me.BaseMenu.Append new MenuItem( "Monstrosity" )
-		  me.BaseMenu.Append new MenuItem( "Ooze" )
-		  me.BaseMenu.Append new MenuItem( "Plant" )
-		  me.BaseMenu.Append new MenuItem( "Undead" )
+		  me.BaseMenu.Append new MenuItem( "Aberration", "aberration" )
+		  me.BaseMenu.Append new MenuItem( "Beast", "beast" )
+		  me.BaseMenu.Append new MenuItem( "Celestial", "celestial" )
+		  me.BaseMenu.Append new MenuItem( "Construct", "construct" )
+		  me.BaseMenu.Append new MenuItem( "Dragon", "dragon" )
+		  me.BaseMenu.Append new MenuItem( "Elemental", "elemental" )
+		  me.BaseMenu.Append new MenuItem( "Fey", "fey" )
+		  me.BaseMenu.Append new MenuItem( "Fiend", "fiend" )
+		  me.BaseMenu.Append new MenuItem( "Giant", "giant" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid", "humanoid" )
+		  me.BaseMenu.Append new MenuItem( "Monstrosity", "monstrosity" )
+		  me.BaseMenu.Append new MenuItem( "Ooze", "ooze" )
+		  me.BaseMenu.Append new MenuItem( "Plant", "plant" )
+		  me.BaseMenu.Append new MenuItem( "Undead", "undead" )
+		  me.BaseMenu.Append new MenuItem( "-")
+		  me.BaseMenu.Append new MenuItem( "Aberrations", "aberrations" )
+		  me.BaseMenu.Append new MenuItem( "Beasts", "beasts" )
+		  me.BaseMenu.Append new MenuItem( "Celestials", "celestials" )
+		  me.BaseMenu.Append new MenuItem( "Constructs", "constructs" )
+		  me.BaseMenu.Append new MenuItem( "Dragons", "dragons" )
+		  me.BaseMenu.Append new MenuItem( "Elementals", "elementals" )
+		  me.BaseMenu.Append new MenuItem( "Fiends", "fiends" )
+		  me.BaseMenu.Append new MenuItem( "Giants", "giants" )
+		  me.BaseMenu.Append new MenuItem( "Humanoids", "humanoids" )
+		  me.BaseMenu.Append new MenuItem( "Monstrosities", "monstrosities" )
+		  me.BaseMenu.Append new MenuItem( "Oozes", "oozes" )
+		  me.BaseMenu.Append new MenuItem( "Plants", "plants" )
 		  me.BaseMenu.Append new MenuItem( "-" )
-		  me.BaseMenu.Append new MenuItem( "Aberrations" )
-		  me.BaseMenu.Append new MenuItem( "Beasts" )
-		  me.BaseMenu.Append new MenuItem( "Celestials" )
-		  me.BaseMenu.Append new MenuItem( "Constructs" )
-		  me.BaseMenu.Append new MenuItem( "Dragons" )
-		  me.BaseMenu.Append new MenuItem( "Elementals" )
-		  me.BaseMenu.Append new MenuItem( "Fiends" )
-		  me.BaseMenu.Append new MenuItem( "Giants" )
-		  me.BaseMenu.Append new MenuItem( "Humanoids" )
-		  me.BaseMenu.Append new MenuItem( "Monstrosities" )
-		  me.BaseMenu.Append new MenuItem( "Oozes" )
-		  me.BaseMenu.Append new MenuItem( "Plants" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid ()", "humanoid ()" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Any Race)", "humanoid (Any Race)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Any Species)", "humanoid (Any Species)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Dragonborn)", "humanoid (Dragonborn)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Dwarf)", "humanoid (Dwarf)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Elf)", "humanoid (Elf)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Gnome)", "humanoid (Gnome)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Goblinoid)", "humanoid (Goblinoid)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Half-Elf)", "humanoid (Half-Elf)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Half-Orc)", "humanoid (Half-Orc)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Halfling)", "humanoid (Halfling)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Human)", "humanoid (Human)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Kobold)", "humanoid (Kobold)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Orc)", "humanoid (Orc)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Tiefling)", "humanoid (Tiefling)" )
 		  me.BaseMenu.Append new MenuItem( "-" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid ()" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Any Race)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Any Species)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Dragonborn)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Dwarf)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Elf)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Gnome)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Goblinoid)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Half-Elf)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Half-Orc)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Halfling)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Human)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Kobold)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Orc)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Tiefling)" )
+		  me.BaseMenu.Append new MenuItem( "Aberration (Mind Flayer)", "aberration (Mind Flayer)" )
 		  me.BaseMenu.Append new MenuItem( "-" )
-		  me.BaseMenu.Append new MenuItem( "Aberration (Mind Flayer)" )
+		  me.BaseMenu.Append new MenuItem( "Fiend (Demon)", "fiend (Demon)" )
+		  me.BaseMenu.Append new MenuItem( "Fiend (Devil)", "fiend (Devil)" )
 		  me.BaseMenu.Append new MenuItem( "-" )
-		  me.BaseMenu.Append new MenuItem( "Fiend (Demon)" )
-		  me.BaseMenu.Append new MenuItem( "Fiend (Devil)" )
+		  me.BaseMenu.Append new MenuItem( "Aberration (Shapechanger)", "aberration (Shapechanger)" )
+		  me.BaseMenu.Append new MenuItem( "Fiend (Shapechanger)", "fiend (Shapechanger)" )
+		  me.BaseMenu.Append new MenuItem( "Humanoid (Human, Shapechanger)", "humanoid (Human, Shapechanger)" )
+		  me.BaseMenu.Append new MenuItem( "Undead (Shapechanger)", "undead (Shapechanger)" )
 		  me.BaseMenu.Append new MenuItem( "-" )
-		  me.BaseMenu.Append new MenuItem( "Aberration (Shapechanger)" )
-		  me.BaseMenu.Append new MenuItem( "Fiend (Shapechanger)" )
-		  me.BaseMenu.Append new MenuItem( "Humanoid (Human, Shapechanger)" )
-		  me.BaseMenu.Append new MenuItem( "Undead (Shapechanger)" )
-		  me.BaseMenu.Append new MenuItem( "-" )
-		  me.BaseMenu.Append new MenuItem( "Swarm of Tiny Beasts" )
+		  me.BaseMenu.Append new MenuItem( "Swarm of Tiny Beasts", "swarm of tiny beasts" )
 		End Sub
 	#tag EndEvent
 #tag EndEvents
@@ -3529,7 +3535,7 @@ End
 		        acdescription = currentLine.Match("\((.*?)\)", 1)
 		        currentLine = currentLine.ReplaceAll( "(" + acdescription + ")", "").Trim
 		        
-		        ac = currentLine.ReplaceAllRegEx( "Armor Class.", "").Trim
+		        ac = currentLine.ReplaceAllRegEx( "Armor Class.", "").Trim.Val.ToString
 		        
 		        
 		        lines.RemoveAt(index)
@@ -3542,13 +3548,13 @@ End
 		        lines.RemoveAt(index)
 		        
 		      elseif currentLine.StartsWith("speed") then
-		        speed = currentLine.ReplaceAllRegEx("speed.", "").Trim
+		        speed = currentLine.ReplaceAllRegEx("speed.", "").Trim.ReplaceAll("tt.", "ft.")
 		        
 		        lines.RemoveAt(index)
 		        
 		      elseif currentLine.StartsWith("Saving Throws") then
 		        currentLine = currentLine.ReplaceAllRegEx( " \+ (\d+)", " +$1" )
-		        savingthrows = currentLine.ReplaceAllRegEx("Saving Throws.","")
+		        savingthrows = currentLine.ReplaceAllRegEx("Saving Throws.","").ReplaceAll(" plus PB", "")
 		        
 		        lines.RemoveAt(index)
 		        
@@ -3562,7 +3568,7 @@ End
 		          end if
 		        wend
 		        
-		        currentLine = currentLine.ReplaceAllRegEx( " \+ (\d+)", " +$1" )
+		        currentLine = currentLine.ReplaceAllRegEx( " \+ (\d+)", " +$1" ).ReplaceAll(" plus PB", "")
 		        skills = currentLine.ReplaceAllRegEx("Skills.","")
 		        
 		        lines.RemoveAt(index)
@@ -3658,10 +3664,10 @@ End
 		      
 		    next // NEXT Index
 		    
-		    var remerged as string = StringFromArray( lines, EndOfLine )
-		    var stats() as string = remerged.MatchAll( "(\d+).*?\((\+|\-)\d+\)", 1 )
+		    var remerged as String = String.FromArray( lines, EndOfLine )
+		    var stats() as string = remerged.MatchAll( "(\d+)\s*[（(]\s*([+-]\d+)[）)]", 1 ) ' "(\d+).?\((\+|\-)\d+\)", 1 )
 		    
-		    if remerged.StartsWith("STR") and stats.LastIndex >= 5 then
+		    if stats.LastIndex >= 5 then
 		      str = stats(0)
 		      dex = stats(1)
 		      con = stats(2)
@@ -3681,7 +3687,14 @@ End
 		    cSize.Value = size
 		    cSize.Tag = size.Left(1).Uppercase
 		    cSpeed.Value = speed
-		    cCreatureType.Value = type.Lowercase
+		    if cSpeed.Value.Left(1).Val > 0 then
+		      cSpeed.Value = "walk " + cSpeed.Value
+		    end if
+		    
+		    var subvalues as String = SmartTitleCase( type.Match( "\((.*?)\)", 1 ) )
+		    type = type.Lowercase.ReplaceAllRegEx( "\((.*?)\)", "("+subvalues+")" ).Trim
+		    
+		    cCreatureType.Value = type'.Lowercase
 		    cAlignment.Value = alignment
 		    
 		    cSavingThrows.Value = savingthrows
@@ -3708,248 +3721,6 @@ End
 		    
 		  end if // @END clipboard.text <> ""
 		  
-		  
-		  
-		  #if False then
-		    
-		    var Title as string
-		    var Description as String
-		    
-		    var Classes(), Level, School, castingTime, Range, Components(), Materials, Duration, Rolls() as string
-		    
-		    if c.Text <> "" then
-		      
-		      var cliptext as String = c.Text
-		      cliptext = FixTypos( cliptext )
-		      cliptext = cliptext.ReplaceAll( "ist-level", "1st-level" )
-		      cliptext = cliptext.ReplaceAll( "i action", "1 action" ).ReplaceAll("i bonus", "1 bonus").ReplaceAll("I reaction", "1 reaction")
-		      cliptext = cliptext.ReplaceAll( "i round", "1 round" )
-		      
-		      var lines() as string
-		      if cliptext.Contains( EndOfLine ) then
-		        lines = cliptext.Split( EndOfLine )
-		      elseif cliptext.Contains( chr(13) ) then
-		        lines = cliptext.Split( chr(13) )
-		      elseif cliptext.Contains( chr(10) ) then
-		        lines = cliptext.Split( chr(10) )
-		      end if
-		      
-		      for index as Integer = lines.LastIndex DownTo 0
-		        
-		        if lines(index).StartsWith("Duration:") then
-		          Duration = lines(index).Replace("Duration:","").Trim
-		          
-		          lines.RemoveAt(index)
-		          
-		        elseif lines(index).StartsWith("Components:") then
-		          'Materials = lines(index).Match( "\((.*?)\)", 1 )
-		          
-		          var ComponentsString as String = lines(index).NthField( "(", 1 )
-		          ComponentsString = ComponentsString.Replace("Components:", "").Trim
-		          
-		          Components = ComponentsString.SplitString(",")
-		          
-		          if Components.Contains("M") then
-		            
-		            if lines(index).Contains( "M (" ) and lines(index).Trim.EndsWith(")") then
-		              Materials = lines(index).Match( "\((.*?)\)", 1 )
-		            else
-		              Materials = c.Text.ReplaceAll( chr(13), " " ).Match( "M \((.*?)\)", 1 )
-		              lines.RemoveAt(index+1)
-		            end if
-		          end if
-		          
-		          lines.RemoveAt(index)
-		          
-		        elseif lines(index).StartsWith("Range:") then
-		          Range = lines(index).Replace("Range:","").Trim
-		          
-		          lines.RemoveAt(index)
-		          
-		        elseif lines(index).StartsWith("Casting Time:") then
-		          castingTime = lines(index).Replace("Casting Time:","").Trim
-		          
-		          lines.RemoveAt(index)
-		          
-		        elseif index < 5 and (lines(index).Match( "(\d+)(st|nd|rd|th).level", 1) <> "" or lines(index).Contains("cantrip")) then
-		          
-		          var SchoolLevelLine as String = lines(index)
-		          
-		          // Is ritual?
-		          cRitual.FieldValue = SchoolLevelLine.Contains("ritual")
-		          SchoolLevelLine = SchoolLevelLine.Replace("(ritual)", "").Trim
-		          
-		          // Get the spell's level
-		          if SchoolLevelLine.Contains("cantrip") then
-		            level = "0"
-		            SchoolLevelLine = SchoolLevelLine.Replace("cantrip","").Trim
-		            'School = lines(index).NthField("cantrip", 2)
-		            'if School = "" then
-		            'School = lines(index).NthField("cantrip", 1)
-		            'end if
-		          else
-		            level = SchoolLevelLine.Match( "(\d+)(st|nd|rd|th|I|l)-level", 1).Replace("I", "1").Replace("l", "1")
-		            'lines(index).NthField("level", 2).Trim.Titlecase
-		            SchoolLevelLine = SchoolLevelLine.ReplaceAllRegEx( "(\d+)(st|nd|rd|th|I|l)-level", "").Trim
-		          end if
-		          
-		          // Match spell school.
-		          if School = "" then
-		            School = SchoolLevelLine.Match("(Abjuration|Conjuration|Divination|Enchantment|Evocation|Illusion|Necromancy|Transmutation)", 1).Titlecase
-		            SchoolLevelLine = SchoolLevelLine.Replace( School, "" ).Trim
-		          end if
-		          
-		          // Get optional classes if they are in this line.
-		          var optionClasses as String = SchoolLevelLine.Match("\((.*?)\)", 1)
-		          if optionClasses <> "" then
-		            Classes = optionClasses.FormatTitle.SplitString(",")
-		          end if
-		          
-		          
-		          lines.RemoveAt( index )
-		          
-		        elseif lines(index).StartsWith("Classes:") then
-		          Classes = lines(index).Replace("Casting Time:","").Replace("Classes:","").Trim.FormatTitle.SplitString(",")
-		          
-		          lines.RemoveAt(index)
-		          
-		        elseif lines(index).StartsWith("Prerequisite:") then
-		          cPrerequisite.Value = lines(index).Replace("Prerequisite:","").Trim
-		          
-		          lines.RemoveAt(index)
-		          
-		        elseif index = 0 then
-		          Title = lines(index)
-		          
-		          lines.RemoveAt(index)
-		          
-		        end if
-		        
-		      next
-		      
-		      
-		      if lines.LastIndex > -1 then
-		        Description = string.FromArray( lines, EndOfLine )
-		      end if
-		    end if
-		    
-		    cDescription.FormatParagraphs( Description, False )
-		    cDescription.FormatLists( Description, false )
-		    
-		    'ProcessDicerolls
-		    //
-		    'Rolls = Description.MatchAll( "(\d+d\d+.*?)(\w+)", 1 )
-		    '
-		    'if rolls <> Nil and rolls.LastIndex > -1 then
-		    'for each roll as string in Rolls
-		    'cDiceRolls.AddRow DiceCalculatorMethods.PrettifyMath( roll.Trim )
-		    'cDiceRolls.lstDiceRolls.RowTagAt( cDiceRolls.lstDiceRolls.LastAddedRowIndex ) = roll.Trim
-		    'next
-		    'end if
-		    //
-		    
-		    Title = Title.FormatTitle
-		    if cName.Value.Contains( "Unnamed Spell" ) then
-		      cName.Value = cName.Value.Replace("Unnamed Spell", Title)
-		    else
-		      cName.Value = Title
-		    end if
-		    
-		    'if Description.Match( "\n(\w+)\. (\w+)", 1 ) <> "" then
-		    'Description = Description.ReplaceAllRegEx( "\n(\w+)\. (\w+)", "\n$1\: $2" )
-		    'end if
-		    
-		    Description = Description.ReplaceAllRegEx( "\n\n(\w+)\. (\w+)", "\n\n$1\: $2" )
-		    Description = Description.ReplaceAllRegEx( "\n\n(\w+ \w+)\. (\w+)", "\n\n$1\: $2" )
-		    Description = Description.ReplaceAllRegEx( "\n\n(\w+ \w+ \w+)\. (\w+)", "\n\n$1\: $2" )
-		    Description = Description.ReplaceAllRegEx( "\n\n(\w+ \w+ \w+ \w+)\. (\w+)", "\n\n$1\: $2" )
-		    
-		    // Add spell upgrade text
-		    var SpellIncrease as String = Description.Match("(This spell's .*? increases)", 1)
-		    if SpellIncrease <> "" and NOT Description.Contains("At Higher Levels") and NOT Description.Contains("Cantrip Upgrade") then
-		      if Level.Val > 0 then
-		        Description = Description.Replace( SpellIncrease, "At Higher Levels: " + SpellIncrease )
-		      elseif level.Val = 0 then
-		        Description = Description.Replace( SpellIncrease, "Cantrip Upgrade: " + SpellIncrease )
-		      end if
-		    end if
-		    
-		    'if Description.Contains( "At Higher Levels:" ) then
-		    'Description = Description.Replace( "At Higher Levels: ", "At Higher Levels:" + EndOfLine )
-		    'end if
-		    if Description.Contains("AT HIGHER LEVELS") and not Description.Contains("Cantrip Upgrade") then // for correcting capitalization
-		      Description = Description.ReplaceAll( "AT HIGHER LEVELS", "At Higher Levels")
-		    end if
-		    
-		    
-		    cDescription.Value = Description
-		    
-		    // Process Dicerolls
-		    cDiceRolls.lstDiceRolls.RemoveAllRows
-		    var result as String = "1"
-		    
-		    while result <> ""
-		      result = cDiceRolls.AddCalculation(False)
-		    wend
-		    
-		    cComponents.Reset
-		    cComponents.SetMultiTags( Components )
-		    cMaterials.Value = Materials
-		    
-		    cRange.Value = Range
-		    cTime.Value = castingTime
-		    cDuration.Value = Duration
-		    
-		    'cSpellLevel.Value = Level
-		    cSpellLevel.Value = TitleForMenuWithTag( cSpellLevel.BaseMenu, Level )
-		    cSpellLevel.Tag = Level
-		    
-		    
-		    cSpellSchool.Value = School 'TitleForMenuWithTag( cSpellSchool.BaseMenu, xValue )
-		    if School <> "" then
-		      lstClasses.AddRow "School: " + School
-		    end if
-		    
-		    if cRange.Value = "Touch" then
-		      lstClasses.AddRow "Touch Spells"
-		    end if
-		    
-		    if cRitual.FieldValue = True then
-		      lstClasses.AddRow "Ritual Caster"
-		    end if
-		    
-		    if DnDArrays.SpellSchools.Contains( School ) then
-		      if School.StartsWith("E") then
-		        School = School.Left(2).Uppercase
-		      else
-		        School = School.Left(1).Uppercase
-		      end if
-		      cSpellSchool.Tag = School
-		    elseif School <> "" then
-		      cDescription.Value = "Type: " + School + EndOfLine + EndOfLine + Description
-		    end if
-		    
-		    
-		    'cSpellSchool.Value = School
-		    
-		    if Classes.LastIndex > -1 then
-		      
-		      // Spellcaster Lists
-		      for each currentClass as string in Classes
-		        lstClasses.AddRow currentClass
-		      next
-		    end if
-		    
-		    // Set as homebrew
-		    if ccSourceBox.lstSources.LastRowIndex > -1 then
-		      var brewtype as String = ccSourceBox.lstSources.CellValueAt( 0, 2 )
-		      if brewtype.Contains("Homebrew") then
-		        cName.Value = cName.Value + " (HB)"
-		      elseif brewtype.Contains("Third Party") then
-		        cName.Value = cName.Value + " (Third Party)"
-		      end if
-		    end if
-		  #endif
 		End Sub
 	#tag EndEvent
 #tag EndEvents

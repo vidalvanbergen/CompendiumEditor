@@ -161,13 +161,13 @@ Protected Module AppSettings
 			Get
 			  Static gSupportFolder as FolderItem
 			  if gSupportFolder = Nil then
-			    #if DebugBuild and TargetMacOS then
-			      gSupportFolder = App.ApplicationBundle.Parent.Child("debug-Application Support").Child( AppSettings.kAppName )
-			    #else
-			      gSupportFolder = SpecialFolder.ApplicationData.Child( AppSettings.kAppName )
-			    #endif
+			    '#if DebugBuild and TargetMacOS then
+			    'gSupportFolder = App.ApplicationBundle.Parent.Child("debug-Application Support").Child( AppSettings.kAppName )
+			    '#else
+			    gSupportFolder = SpecialFolder.ApplicationData.Child( AppSettings.kAppName )
+			    '#endif
 			    
-			    if NOT gSupportFolder.Exists then
+			    if gSupportFolder <> Nil and NOT gSupportFolder.Exists then
 			      gSupportFolder.CreateAsFolder
 			    end if
 			  end if

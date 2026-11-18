@@ -393,7 +393,7 @@ Begin WindowPro wndSourceEditor
       Tooltip         =   ""
       Top             =   123
       Transparent     =   False
-      Value           =   2
+      Value           =   0
       Visible         =   True
       Width           =   1024
       Begin DNDToolbar cvsToolbar
@@ -692,7 +692,7 @@ Begin WindowPro wndSourceEditor
          Tooltip         =   ""
          Top             =   161
          Transparent     =   False
-         Value           =   8
+         Value           =   0
          Visible         =   True
          Width           =   694
          Begin EmbedControl EmbedBackgrounds
@@ -3325,14 +3325,14 @@ End
 #tag Events popCompendiumTypes
 	#tag Event
 		Sub Open()
-		  me.AddRowWithTagAndPicture "Species", "race", template_compendium_species_32
-		  me.AddRowWithTagAndPicture "Class and Subclasses", "class", template_compendium_classes_32
 		  'me.AddRowWithTagAndPicture "Subclass", "subclass", templatesmall_swords
 		  me.AddRowWithTagAndPicture "Background", "background", template_compendium_banner_32
+		  me.AddRowWithTagAndPicture "Class and Subclasses", "class", template_compendium_classes_32
+		  me.AddRowWithTagAndPicture "Creature", "monster", template_compendium_creature_32
 		  me.AddRowWithTagAndPicture "Equipment", "item", template_compendium_treasure_32
 		  me.AddRowWithTagAndPicture "Feat", "feat", template_compendium_feat_32
+		  me.AddRowWithTagAndPicture "Species", "race", template_compendium_species_32
 		  me.AddRowWithTagAndPicture "Spell or Class Feature", "spell", template_compendium_magic_32
-		  me.AddRowWithTagAndPicture "Creature", "monster", template_compendium_creature_32
 		  'me.AddRowWithTagAndPicture "NPC", "monster", templatesmall_dragon
 		  '#if DebugBuild then
 		  me.AddRow "-"

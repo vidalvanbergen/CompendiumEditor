@@ -327,6 +327,11 @@ Protected Module CommonModule
 		  replacements.Value("minimum of i") = "minimum of 1"
 		  replacements.Value("minimum of +i") = "minimum of +1"
 		  
+		  replacements.Value("Reduced to o") = "Reduced to 0"
+		  
+		  Description = Description.ReplaceAllRegEx("([0-9])\(", "$1 (")
+		  Description = Description.ReplaceAll( " tt.", " ft." )
+		  
 		  // Apply literal replacements
 		  For Each key As Variant In replacements.Keys
 		    description = description.ReplaceAll(key.StringValue, replacements.Value(key).StringValue)
@@ -340,6 +345,11 @@ Protected Module CommonModule
 		  // Fix dice OCR: "id6", "id8", etc.
 		  description = description.ReplaceAllRegEx(" (?i:id)(\d+)", " 1d$1")
 		  description = description.ReplaceAllRegEx("(?i:id)(\d+)", "1d$1")
+		  
+		  replacements.Value("Reduced to o") = "Reduced to 0"
+		  
+		  Description = Description.ReplaceAllRegEx("([0-9])\(", "$1 (")
+		  Description = Description.ReplaceAll( " tt.", " ft." )
 		  
 		  Return description
 		  

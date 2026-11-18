@@ -417,6 +417,19 @@ End
 		  else
 		    Description = Description.ReplaceAll( chr(13), " " ).ReplaceAll( EndOfLine, " " )
 		  end if
+		  
+		  if Description.Contains("reduced to o") then
+		    Description = Description.ReplaceAll("Reduced to o", "Reduced to 0")
+		  end if
+		  
+		  if Description.Match("[0-9]\(") <> "" then
+		    Description = Description.ReplaceAllRegEx("([0-9])\(", "$1 (")
+		  end if
+		  
+		  if Description.Contains(" tt.") then
+		    Description = Description.ReplaceAll( " tt.", " ft." )
+		  end if
+		  
 		  cDescription.Value = Description
 		  
 		  

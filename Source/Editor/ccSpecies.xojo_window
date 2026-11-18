@@ -347,7 +347,7 @@ Begin ContainerControl ccSpecies
          Top             =   540
          Transparent     =   False
          Underline       =   False
-         Visible         =   False
+         Visible         =   True
          Width           =   80
       End
    End

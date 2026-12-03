@@ -3639,7 +3639,7 @@ End
 		        wend
 		        
 		        
-		        languages = currentLine.ReplaceAllRegEx("languages.","").Trim
+		        languages = currentLine.Replace("languages","").Replace("languages.","").Replace("languages:","").Trim
 		        if languages = "-" or languages = "—" then
 		          languages = ""
 		        end if

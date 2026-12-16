@@ -637,18 +637,19 @@ Protected Module CommonModule
 
 	#tag Method, Flags = &h0
 		Function NormalizeLineEndings(TheText as string) As String
-		  if TheText.Contains( EndOfLine.CRLF ) then
-		    TheText = TheText.ReplaceAll( EndOfLine.CRLF, EndOfLine )
-		  elseif TheText.Contains( EndOfLine.Windows ) then
-		    TheText = TheText.ReplaceAll( EndOfLine.Windows, EndOfLine )
-		  elseif TheText.Contains( chr(10) ) and TheText.Contains( Chr(10) ) then
-		    TheText = TheText.ReplaceAll( chr(13) + chr(10), EndOfLine )
-		    
-		  elseif TheText.Contains( chr(13) ) then
-		    TheText = TheText.ReplaceAll( chr(13), EndOfLine )
-		  elseif TheText.Contains( chr(10) ) then
-		    TheText = TheText.ReplaceAll( chr(10), EndOfLine )
-		  end if
+		  'if TheText.Contains( EndOfLine.CRLF ) then
+		  'TheText = TheText.ReplaceAll( EndOfLine.CRLF, EndOfLine )
+		  'elseif TheText.Contains( EndOfLine.Windows ) then
+		  'TheText = TheText.ReplaceLineEndings All( EndOfLine.Windows, EndOfLine )
+		  'elseif TheText.Contains( chr(13) ) and TheText.Contains( Chr(10) ) then
+		  'TheText = TheText.ReplaceAll( chr(13) + chr(10), EndOfLine )
+		  '
+		  'elseif TheText.Contains( chr(13) ) then
+		  'TheText = TheText.ReplaceAll( chr(13), EndOfLine )
+		  'elseif TheText.Contains( chr(10) ) then
+		  'TheText = TheText.ReplaceAll( chr(10), EndOfLine )
+		  'end if
+		  TheText = TheText.ReplaceLineEndings( EndOfLine )
 		  
 		  Return TheText
 		End Function

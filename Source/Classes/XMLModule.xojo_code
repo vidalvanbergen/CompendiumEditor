@@ -294,7 +294,7 @@ Protected Module XMLModule
 		      'end if
 		    Else
 		      // Single Line Source
-		      Source = source.ReplaceAll( EndOfLine, " " ).ReplaceAll( chr(13), " " ).ReplaceAll( chr(9), "" )
+		      Source = source.ReplaceAll( EndOfLine.CRLF, " " ).ReplaceAll( EndOfLine.UNIX, " " ).ReplaceAll( chr(9), "" )
 		    end if
 		    
 		    if descriptionLines.LastIndex > -1 then

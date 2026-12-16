@@ -476,8 +476,7 @@ Protected Module CommonModule
 		Function FormatText(TheText as String) As String
 		  
 		  // Clean text issues
-		  TheText = TheText.ReplaceAll( chr(10), EndOfLine )
-		  TheText = TheText.ReplaceAll( chr(13), EndOfLine )
+		  TheText = NormalizeLineEndings( TheText )
 		  
 		  // Fix punctuation
 		  Var replacements As Dictionary = New Dictionary( _
@@ -637,10 +636,7 @@ Protected Module CommonModule
 
 	#tag Method, Flags = &h0
 		Function NormalizeLineEndings(TheText as string) As String
-		  TheText = TheText.ReplaceAll( chr(10), EndOfLine )
-		  TheText = TheText.ReplaceAll( chr(13), EndOfLine )
-		  
-		  Return TheText
+		  Return TheText.ReplaceLineEndings( EndOfLine )
 		End Function
 	#tag EndMethod
 
@@ -743,7 +739,7 @@ Protected Module CommonModule
 		    
 		  end if
 		  
-		  sourceString = sourceString.ReplaceAll( EndOfLine, " " ).ReplaceAll( chr(13), " " ).ReplaceAll( chr(9), "" )
+		  sourceString = sourceString.ReplaceAll( EndOfLine.CRLF, " " ).ReplaceAll( EndOfLine.UNIX, " " ).ReplaceAll( chr(9), "" )
 		  Return sourceString
 		End Function
 	#tag EndMethod
@@ -772,7 +768,7 @@ Protected Module CommonModule
 		    
 		    // Simplify
 		    if sourceString.Contains(EndOfLine) then
-		      sourceString = sourceString.ReplaceAll( EndOfLine, " " ).ReplaceAll( chr(13), " " ).ReplaceAll( chr(9), "" )
+		      sourceString = sourceString.ReplaceAll( EndOfLine.CRLF, " " ).ReplaceAll( EndOfLine.UNIX, " " ).ReplaceAll( chr(9), "" )
 		    end if
 		    
 		    // Split

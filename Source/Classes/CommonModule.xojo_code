@@ -649,7 +649,7 @@ Protected Module CommonModule
 		  'elseif TheText.Contains( chr(10) ) then
 		  'TheText = TheText.ReplaceAll( chr(10), EndOfLine )
 		  'end if
-		  TheText = TheText.ReplaceLineEndings( EndOfLine )
+		  TheText = TheText.ReplaceLineEndings( EndOfLine.UNIX )
 		  
 		  Return TheText
 		End Function

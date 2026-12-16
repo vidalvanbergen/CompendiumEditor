@@ -645,7 +645,7 @@ Protected Module CommonModule
 		    TheText = TheText.ReplaceAll( chr(13) + chr(10), EndOfLine )
 		    
 		  elseif TheText.Contains( chr(13) ) then
-		    TheText = TheText.ReplaceAll( chr(13), EndOfLine. )
+		    TheText = TheText.ReplaceAll( chr(13), EndOfLine )
 		  elseif TheText.Contains( chr(10) ) then
 		    TheText = TheText.ReplaceAll( chr(10), EndOfLine )
 		  end if

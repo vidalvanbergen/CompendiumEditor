@@ -637,18 +637,6 @@ Protected Module CommonModule
 
 	#tag Method, Flags = &h0
 		Function NormalizeLineEndings(TheText as string) As String
-		  'if TheText.Contains( EndOfLine.CRLF ) then
-		  'TheText = TheText.ReplaceAll( EndOfLine.CRLF, EndOfLine )
-		  'elseif TheText.Contains( EndOfLine.Windows ) then
-		  'TheText = TheText.ReplaceLineEndings All( EndOfLine.Windows, EndOfLine )
-		  'elseif TheText.Contains( chr(13) ) and TheText.Contains( Chr(10) ) then
-		  'TheText = TheText.ReplaceAll( chr(13) + chr(10), EndOfLine )
-		  '
-		  'elseif TheText.Contains( chr(13) ) then
-		  'TheText = TheText.ReplaceAll( chr(13), EndOfLine )
-		  'elseif TheText.Contains( chr(10) ) then
-		  'TheText = TheText.ReplaceAll( chr(10), EndOfLine )
-		  'end if
 		  TheText = TheText.ReplaceLineEndings( EndOfLine.UNIX )
 		  
 		  Return TheText
@@ -745,6 +733,8 @@ Protected Module CommonModule
 
 	#tag Method, Flags = &h0
 		Function SourceFromDescription(Description as String) As String
+		  Description = NormalizeLineEndings( Description )
+		  
 		  var sourceString as string
 		  if Description.Contains(EndOfLine + "Source:") then
 		    sourceString = Description.Match(EndOfLine + "Source:\s(.*?)\Z", 1)
@@ -754,7 +744,7 @@ Protected Module CommonModule
 		    
 		  end if
 		  
-		  sourceString = sourceString.ReplaceAll( EndOfLine, " " ).ReplaceAll( chr(13), " " ).ReplaceAll( chr(9), "" )
+		  sourceString = sourceString.ReplaceAll( EndOfLine.CRLF, " " ).ReplaceAll( EndOfLine, " " ).ReplaceAll( chr(9), "" )
 		  Return sourceString
 		End Function
 	#tag EndMethod

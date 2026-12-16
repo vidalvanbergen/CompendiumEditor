@@ -733,7 +733,7 @@ Protected Module CommonModule
 
 	#tag Method, Flags = &h0
 		Function SourceFromDescription(Description as String) As String
-		  Description = NormalizeLineEndings( Description )
+		  Description = Description.ReplaceLineEndings( EndOfLine.UNIX )
 		  
 		  var sourceString as string
 		  if Description.Contains(EndOfLine + "Source:") then
@@ -744,7 +744,7 @@ Protected Module CommonModule
 		    
 		  end if
 		  
-		  sourceString = sourceString.ReplaceAll( EndOfLine.CRLF, " " ).ReplaceAll( EndOfLine, " " ).ReplaceAll( chr(9), "" )
+		  sourceString = sourceString.ReplaceAll( EndOfLine, " " ).ReplaceAll( chr(13), " " ).ReplaceAll( chr(9), "" )
 		  Return sourceString
 		End Function
 	#tag EndMethod

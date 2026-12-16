@@ -637,8 +637,14 @@ Protected Module CommonModule
 
 	#tag Method, Flags = &h0
 		Function NormalizeLineEndings(TheText as string) As String
-		  TheText = TheText.ReplaceAll( chr(10), EndOfLine )
-		  TheText = TheText.ReplaceAll( chr(13), EndOfLine )
+		  if TheText.Contains( chr(10) ) and TheText.Contains( chr(13) ) then
+		    // Contains both macos and windows lineendings?
+		    Break
+		  elseif TheText.Contains( chr(10) ) then
+		    TheText = TheText.ReplaceAll( chr(10), EndOfLine )
+		  elseif TheText.Contains( chr(13) ) then
+		    TheText = TheText.ReplaceAll( chr(13), EndOfLine )
+		  end if
 		  
 		  Return TheText
 		End Function

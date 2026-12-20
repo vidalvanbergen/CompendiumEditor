@@ -3502,16 +3502,11 @@ End
 		  if c.Text <> "" then
 		    var cliptext as String = c.Text
 		    cliptext = FixTypos( cliptext )
+		    cliptext = cliptext.ReplaceLineEndings( EndOfLine )
 		    
 		    
 		    var lines() as string
-		    if cliptext.Contains( EndOfLine ) then
-		      lines = cliptext.Split( EndOfLine )
-		    elseif cliptext.Contains( chr(13) ) then
-		      lines = cliptext.Split( chr(13) )
-		    elseif cliptext.Contains( chr(10) ) then
-		      lines = cliptext.Split( chr(10) )
-		    end if
+		    lines = cliptext.Split( EndOfLine )
 		    
 		    for index as Integer = lines.LastIndex DownTo 0
 		      var currentLine as String = lines(index)

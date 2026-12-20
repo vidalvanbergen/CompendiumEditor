@@ -3,9 +3,9 @@ Protected Module AppSettings
 	#tag Method, Flags = &h1
 		Protected Sub AppInit()
 		  ExperimentalMode = Keyboard.AsyncShiftKey
-		  #if TargetMacOS then
-		    InitializeKaju
-		  #endif
+		  '#if TargetMacOS then
+		  InitializeKaju
+		  '#endif
 		End Sub
 	#tag EndMethod
 

@@ -2028,15 +2028,10 @@ End
 		    cliptext = cliptext.ReplaceAll( "ist-level", "1st-level" )
 		    cliptext = cliptext.ReplaceAll( "i action", "1 action" ).ReplaceAll("i bonus", "1 bonus").ReplaceAll("I reaction", "1 reaction")
 		    cliptext = cliptext.ReplaceAll( "i round", "1 round" )
+		    cliptext = cliptext.ReplaceLineEndings( EndOfLine )
 		    
 		    var lines() as string
-		    if cliptext.Contains( EndOfLine ) then
-		      lines = cliptext.Split( EndOfLine )
-		    elseif cliptext.Contains( chr(13) ) then
-		      lines = cliptext.Split( chr(13) )
-		    elseif cliptext.Contains( chr(10) ) then
-		      lines = cliptext.Split( chr(10) )
-		    end if
+		    lines = cliptext.Split( EndOfLine )
 		    
 		    for index as Integer = lines.LastIndex DownTo 0
 		      

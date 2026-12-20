@@ -1,3 +1,28 @@
+v1.8
+- Fixed an issue on windows with lineendings.
+
+v1.7
+- Added a tool to merge base items with templates to mass create magic items.
+- Added an import from clipboard button for creatures.
+- Added support for (Third Party) tags.
+- Improved auto-formatting.
+- Other bug fixes and improvements.
+
+v1.6
+- Added a list so you can manage multiple sources more easily, and with more visual guidance to formatting.
+- Added basic OCR fixing magic button to text field.
+- Added the ability to add comments to the editor.
+- Added item template creation to the editor.
+- Added page numbers to the editor list.
+- Added a 'proficiency' field to items with a magic button to fill it.
+- Added magic button when creating subclasses for auto capitalization of the name.
+- Added copy/paste shortcut support to the editor's main list.
+- Updated source categories.
+- Updated class feature template menu.
+- Improvements on magic and formatting buttons.
+- Updated app icon.
+- Other bug fixes and improvements.
+
 v1.5
 - Added modifier calculation for creature stats.
 - Added additional template/default options to several fields.

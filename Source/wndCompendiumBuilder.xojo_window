@@ -517,7 +517,14 @@ End
 		      
 		      for each file as FolderItem in core.XMLFiles
 		        addedXMLFile = True
-		        TheCompendium.LoadXMLFile( file )
+		        
+		        'Log( "Export( " + file.Name + " )" )
+		        
+		        if file.name.StartsWith("template-") then
+		          Continue
+		        else
+		          TheCompendium.LoadXMLFile( file )
+		        end if
 		      next
 		      
 		    end if
